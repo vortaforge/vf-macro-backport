@@ -1,19 +1,34 @@
-# VF Macro v2.0.0
+# VF Macro v2.0.1
 
-## Critical fix
-Previous builds called cleanup in the same tick as engine schedule, which deleted
-vf_macro:engine pending before the delayed pulse. Commands never ran.
+## Working patterns
 
-Broken tick.json pointed at a missing namespace (vf_eol_...). Removed.
+### Full command (always works)
+```
+data modify storage vf_macro:in Command set value "say hello"
+function vf_macro:api/macro/run
+```
 
-## Test
-/reload
-/data modify storage vf_macro:in Command set value "say hello"
-/function vf_macro:api/macro/run
+### Single placeholder as entire template
+```
+data modify storage vf_macro:in template set value "$(cmd)"
+data modify storage vf_macro:in replace_list set value [{find:"$(cmd)",value:"give @p diamond 1"}]
+function vf_macro:api/macro/template
+```
 
-Expect chat: hello after about 1 tick.
+### Parts / tokens — one full command
+```
+data modify storage vf_macro:in replace_list set value [{key:"c",value:"say hello Steve"}]
+data modify storage vf_macro:in parts set value [{key:"c"}]
+function vf_macro:api/macro/parts
+```
 
-## multi_exec
-/data modify storage vf_macro:config multi_exec set value 1b
-/data modify storage vf_macro:in tokens set value [{value:"say one"},{value:"say two"}]
-/function vf_macro:api/macro/template
+### Multi full commands
+```
+data modify storage vf_macro:config multi_exec set value 1b
+data modify storage vf_macro:in parts set value [{value:"say one"},{value:"say two"}]
+function vf_macro:api/macro/parts
+```
+
+## NOT supported
+`Hello $(name)!` in-string expansion (needs string library or 1.20.2+ macros).
+Pre-build the full command string, or use one replace_list value that is the entire command.
