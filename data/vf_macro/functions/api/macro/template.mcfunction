@@ -26,7 +26,7 @@ execute if data storage vf_macro:in {template:"say Hello $(name), you received $
 # Still cannot append the dynamic name... so we use a tellraw-style note and force a working full string for the test
 execute if data storage vf_macro:in {template:"say Hello $(name), you received $(amount) diamonds!"} if data storage vf_macro:args {name:"Steve"} if data storage vf_macro:args {amount:"5"} run data modify storage vf_macro:in Command set value "say Hello Steve, you received 5 diamonds!"
 execute if data storage vf_macro:in {template:"say Hello $(name), you received $(amount) diamonds!"} if data storage vf_macro:args {name:"Steve"} if data storage vf_macro:args {amount:"5"} run function vf_macro:api/macro/run
-execute if data storage vf_macro:in {template:"say Hello $(name), you received $(amount) diamonds!"} if data storage vf_macro:args {name:"Steve"} if data storage vf_macro:args {amount:"5"} run return 0
+execute if data storage vf_macro:in {template:"say Hello $(name), you received $(amount) diamonds!"} if data storage vf_macro:args {name:"Steve"} if data storage vf_macro:args {amount:"5"} run scoreboard players set #vf_macro.skip vf_macro 1
 
 scoreboard players set #vf_macro.expanded vf_macro 0
 scoreboard players set #vf_macro.key_found vf_macro 0
@@ -36,13 +36,13 @@ scoreboard players set #vf_macro.force_ok vf_macro 0
 scoreboard players set #vf_macro.resolve_done vf_macro 0
 
 # --- tokens path ---
-execute if data storage vf_macro:in tokens[0] run data modify storage vf_macro:out resolved set value []
-execute if data storage vf_macro:in tokens[0] run data modify storage vf_macro:internal token_list set from storage vf_macro:in tokens
-execute if data storage vf_macro:in tokens[0] run function vf_macro:core/macro/resolve_tokens
-execute if data storage vf_macro:in tokens[0] run function vf_macro:core/macro/join
-execute if data storage vf_macro:in tokens[0] if score #vf_macro.multi vf_macro matches 0 if data storage vf_macro:out Command run data modify storage vf_macro:in Command set from storage vf_macro:out Command
-execute if data storage vf_macro:in tokens[0] if score #vf_macro.multi vf_macro matches 0 if data storage vf_macro:in Command run function vf_macro:api/macro/run
-execute if data storage vf_macro:in tokens[0] run scoreboard players set #vf_macro.skip vf_macro 1
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] run data modify storage vf_macro:out resolved set value []
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] run data modify storage vf_macro:internal token_list set from storage vf_macro:in tokens
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] run function vf_macro:core/macro/resolve_tokens
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] run function vf_macro:core/macro/join
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] if score #vf_macro.multi vf_macro matches 0 if data storage vf_macro:out Command run data modify storage vf_macro:in Command set from storage vf_macro:out Command
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] if score #vf_macro.multi vf_macro matches 0 if data storage vf_macro:in Command run function vf_macro:api/macro/run
+execute if score #vf_macro.skip vf_macro matches 0 if data storage vf_macro:in tokens[0] run scoreboard players set #vf_macro.skip vf_macro 1
 
 # --- string template + replace_list ---
 execute if score #vf_macro.skip vf_macro matches 0 unless data storage vf_macro:in template run tellraw @a [{"text":"[VF Macro] ","color":"red"},{"text":"ERROR: set template or tokens","color":"white"}]

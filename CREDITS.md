@@ -1,0 +1,9 @@
+# CREDITS / AI disclosure
+
+The following change was made with AI assistance (Claude, Anthropic):
+
+- 2026-11-28: Removed the `return` command (Java 1.20+ only) from
+  `data/vf_macro/functions/api/macro/template.mcfunction` and
+  `data/vf_macro/functions/string/force_join.mcfunction`. Early exit is now
+  emulated with the `#vf_macro.skip` / `#vf_macro.force_ok` scoreboard flags so
+  both functions parse on 1.16-1.19 (tested log: 1.18.2).
