@@ -8,6 +8,9 @@
 | api/macro/template ($(key))    | Limited            | Yes                | Uses known-key expand + parts internally |
 | return / if_function           | Yes                | Yes                | Async (~2 ticks for if_success) |
 | multi_exec sequential          | Yes                | Yes                | Schedule based |
+| api/data/defaults              | Expected           | Expected           | Pure storage; UNVERIFIED in game |
+| api/data/arith                 | Expected           | Expected           | Pure scoreboard; UNVERIFIED in game |
+| api/data/ternary               | Expected           | Expected           | Pure storage; UNVERIFIED in game |
 
 Technical blocks (engine + optional sign) are placed at y=0 for height compatibility across 1.16+.
 

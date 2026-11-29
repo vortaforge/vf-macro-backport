@@ -13,6 +13,13 @@ scoreboard players set #vf_macro.free_done vf_macro 0
 scoreboard players set #vf_macro.cmp vf_macro 0
 scoreboard players set #vf_macro.key_found vf_macro 0
 scoreboard players set #vf_macro.force_ok vf_macro 0
+scoreboard players set #vf_macro.arith vf_macro 0
+scoreboard players set #vf_macro.arith_ok vf_macro 0
+scoreboard players set #vf_macro.arith_op vf_macro 0
+scoreboard players set #vf_macro.arith_a vf_macro 0
+scoreboard players set #vf_macro.arith_b vf_macro 0
+scoreboard players set #vf_macro.ternary_cond vf_macro 0
+scoreboard players set #vf_macro.ternary_ok vf_macro 0
 
 data modify storage vf_macro:internal version set value "1.5.6"
 data remove storage vf_macro:args
