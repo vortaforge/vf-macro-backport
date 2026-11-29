@@ -1,3 +1,5 @@
 {
-  "values": []
+  "values": [
+    "vf_macro:trigger/tick"
+  ]
 }

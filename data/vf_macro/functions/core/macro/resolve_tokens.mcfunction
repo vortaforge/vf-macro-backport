@@ -10,6 +10,10 @@ execute unless data storage vf_macro:internal current.value if data storage vf_m
 execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key run data modify storage vf_macro:internal want_key set from storage vf_macro:internal current.key
 execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key run data modify storage vf_macro:internal scan_list set from storage vf_macro:in replace_list
 execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key run function vf_macro:core/macro/match_key_in_list
+
+# Fallback to vf_macro:args.<key> (same as resolve_parts)
+execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key if score #vf_macro.key_found vf_macro matches 0 run function vf_macro:core/macro/lookup_args_fallback
+
 execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key if score #vf_macro.key_found vf_macro matches 1 run data modify storage vf_macro:out resolved append from storage vf_macro:internal matched_value
 execute unless data storage vf_macro:internal current.value if data storage vf_macro:internal current.key if score #vf_macro.key_found vf_macro matches 0 run data modify storage vf_macro:out resolved append value "$(?)"
 

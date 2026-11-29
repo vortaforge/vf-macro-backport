@@ -79,7 +79,7 @@ fi
 run mkdir -p "$DEST"
 run cp "$SRC/pack.mcmeta" "$DEST/"
 run cp -R "$SRC/data" "$DEST/"
-for f in README.md COMPAT.md CREDITS.md LICENSE; do
+for f in README.md USAGE.md COMPAT.md CREDITS.md LICENSE; do
   [ -f "$SRC/$f" ] && run cp "$SRC/$f" "$DEST/"
 done
 

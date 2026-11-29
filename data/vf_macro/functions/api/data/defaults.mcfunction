@@ -1,4 +1,4 @@
-# AI ile yazıldı (Claude, Anthropic)
+# Written with AI (Claude, Anthropic)
 # PUBLIC API - vf_macro:api/data/defaults
 #
 # Fills MISSING keys of storage vf_macro:args from a defaults compound.

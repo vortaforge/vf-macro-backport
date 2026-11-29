@@ -1,4 +1,4 @@
-# AI ile yazıldı (Claude, Anthropic)
+# Written with AI (Claude, Anthropic)
 # PUBLIC API - vf_macro:api/data/arith
 #
 # Integer arithmetic on two storage values using vanilla scoreboard operators.

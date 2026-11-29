@@ -1,6 +1,6 @@
 {
   "pack": {
     "pack_format": 10,
-    "description": "VF Macro Backport v1.5.6 — Ready-Command + parts API (pure system). $(name) via parts / args. 1.16–1.20."
+    "description": "VF Macro Backport v1.6.2 — Ready-Command + parts API (pure system). $(name) via parts / args. + Permission-gated /trigger menu (book input, 1.16–1.20). 1.16–1.20."
   }
 }

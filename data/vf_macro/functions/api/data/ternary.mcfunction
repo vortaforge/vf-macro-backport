@@ -1,4 +1,4 @@
-# AI ile yazıldı (Claude, Anthropic)
+# Written with AI (Claude, Anthropic)
 # PUBLIC API - vf_macro:api/data/ternary
 #
 # Conditional select: copies in.then if in.cond is non-zero, else in.else.
