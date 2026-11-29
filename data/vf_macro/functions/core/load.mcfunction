@@ -31,6 +31,6 @@ execute unless data storage vf_macro:config multi_exec run data modify storage v
 forceload add 0 0
 setblock 0 0 0 minecraft:command_block{Command:"",auto:0b,TrackOutput:0b} replace
 
-tellraw @a [{"text":"[VF Macro] ","color":"aqua"},{"text":"v1.6.2 loaded (trigger re-enable fix). Multi-parts + placeholder template + permission-gated trigger menu ready.","color":"white"}]
+tellraw @a [{"text":"[VF Macro] ","color":"aqua"},{"text":"v1.6.3 loaded (submit step race fix + defaults compound + parts key/value).","color":"white"}]
 
 function vf_macro:trigger/setup
